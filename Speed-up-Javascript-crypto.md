@@ -12,5 +12,14 @@ To improve encryption/decryption speed we chose to use CCM (Counter with CBC-MAC
 * it doesn't support serialization
 * it omits checking for a sufficient initialization vector length
 
-These issues have been fixed [here](https://github.com/bitwiseshiftleft/sjcl/pull/244) (not accepted in the main SJCL repo).
+These issues have been fixed [here](https://github.com/bitwiseshiftleft/sjcl/pull/244) (not accepted in the main SJCL repository).
+
+## SHA speed optimization
+
+It turned out SJCL SHA function can be significantly optimized simply by replacing Javascript Arrays with [Uint32Arrays](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Uint32Array) to avoid a slow [splice](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Array/splice) operation. 
+
+The optimization has been [merged](https://github.com/bitwiseshiftleft/sjcl/commit/ade8ea33449a91406a9af3e133c9374e0133b891) into the main SJCL repository.
+
+
+
 
