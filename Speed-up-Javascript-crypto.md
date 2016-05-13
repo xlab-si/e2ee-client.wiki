@@ -26,7 +26,7 @@ This was easy, we simply replaced:
 
 `var copiedObject = JSON.parse(JSON.stringify(object));`
 
-with JQuery call:
+with jQuery call:
 
 `var copiedObject = $.extend(true, {}, object);`
 
