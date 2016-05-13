@@ -7,4 +7,10 @@ To enable at least a decent speed of encryption/decryption operations in E2EE cl
 
 ## SJCL encryption
 
-To improve encryption/decryption speed we chose to use CCM (Counter with CBC-MAC) mode of operation instead of the GCM. CCM is an authenticated encryption algorithm (as is GCM) and thus provides both, authentication and confidentiality. CCM is generally not faster than GCM, however in the newest versions of SJCL there is a CCM implementation which uses [ArrayBuffers](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) instead of SJCL [bitArrays](https://bitwiseshiftleft.github.io/sjcl/doc/symbols/sjcl.bitArray.html). This implementation of CCM is significantly faster, but unfortunately it had a couple of bugs which needed to be resolved (described below).
+To improve encryption/decryption speed we chose to use CCM (Counter with CBC-MAC) mode of operation instead of the GCM. CCM is an authenticated encryption algorithm (as is GCM) and thus provides both, authentication and confidentiality. CCM is generally not faster than GCM, however in the newest versions of SJCL there is a [CCM implementation](https://github.com/bitwiseshiftleft/sjcl/blob/master/core/ccmArrayBuffer.js) which uses [ArrayBuffers](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer) instead of SJCL [bitArrays](https://bitwiseshiftleft.github.io/sjcl/doc/symbols/sjcl.bitArray.html). This implementation of CCM is significantly faster, but unfortunately it has some bugs which needed to be resolved:
+* it does not work for any message length
+* it doesn't support serialization
+* it omits checking for a sufficient initialization vector length
+
+These issues have been fixed [here](https://github.com/bitwiseshiftleft/sjcl/pull/244) (not accepted in the main SJCL repo).
+
