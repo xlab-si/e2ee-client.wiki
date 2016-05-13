@@ -14,12 +14,18 @@ To improve encryption/decryption speed we chose to use CCM (Counter with CBC-MAC
 
 These issues have been fixed [here](https://github.com/bitwiseshiftleft/sjcl/pull/244) (not accepted in the main SJCL repository).
 
-## SHA speed optimization
+## SHA speed optimization optimization
 
-It turned out SJCL SHA function can be significantly optimized simply by replacing Javascript Arrays with [Uint32Arrays](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Uint32Array) to avoid a slow [splice](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Array/splice) operation. 
+It turned out SJCL SHA function can be significantly optimized simply by replacing Javascript Arrays with [Uint32Arrays](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Uint32Array) to avoid an awfully slow [splice](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Array/splice) operation. Thus we were able to speed up SHA256 for approximately 50 times and SHA-512 for approximately 15 times. The optimization has been [merged](https://github.com/bitwiseshiftleft/sjcl/commit/ade8ea33449a91406a9af3e133c9374e0133b891) into the main SJCL repository.
 
-The optimization has been [merged](https://github.com/bitwiseshiftleft/sjcl/commit/ade8ea33449a91406a9af3e133c9374e0133b891) into the main SJCL repository.
+However, even with this optimization SJCL hashing was slow. For this reason we replaced it with [BLAKE2s.js](https://github.com/dchest/blake2s-js).
 
+## Cloning objects optimization
 
+This was easy, we simply replaced:
 
+`var copiedObject = JSON.parse(JSON.stringify(object));`
 
+with JQuery call:
+
+`var copiedObject = $.extend(true, {}, object);`
