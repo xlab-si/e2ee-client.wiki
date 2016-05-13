@@ -32,7 +32,7 @@ with JQuery call:
 
 ## Performance results
 
-Using the modifications described above, the E2EE Client performance improved significantly below 1MB/s.
+Using the modifications described above, the E2EE Client performance improved significantly below 1MB/s. The following table shows the performance of encryption before and after optimizations. Note that conversion is needed in the latter case to convert data from bitArray to ArrayBuffer.
 
 |         | Encryption (of 1MB)           | Conversion (of 1MB)  | SJCL Hashing (of 1MB) | Enc + Conv + Hash (of 1MB) |
 | ------------- |:-------------:| -----:| -----:| -----:| 
